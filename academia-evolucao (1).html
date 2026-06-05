@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academia Evolução – Centro de Saúde</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #0a0a0a;
+        --white: #f5f2ed;
+        --red: #e8290b;
+        --red-dim: #b82208;
+        --gold: #c9a84c;
+        --gray: #1a1a1a;
+        --mid: #2e2e2e;
+        --text: #a8a49e;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--black);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 5%;
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 0.12em;
+        color: var(--white);
+        line-height: 1;
+      }
+      .logo span {
+        color: var(--red);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.4rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text);
+        text-decoration: none;
+        transition: color 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+      .nav-cta {
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: var(--red);
+        color: var(--white);
+        padding: 0.55rem 1.4rem;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        transition: background 0.25s;
+        text-decoration: none;
+      }
+      .nav-cta:hover {
+        background: var(--red-dim);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        display: block;
+        transition: 0.3s;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 70% 50%,
+          rgba(232, 41, 11, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6rem 5% 6rem 8%;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .hero-tag::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--red);
+      }
+      h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(4rem, 8vw, 7.5rem);
+        line-height: 0.95;
+        letter-spacing: 0.04em;
+      }
+      h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .hero-sub {
+        margin-top: 1.8rem;
+        font-size: 1.05rem;
+        color: var(--text);
+        line-height: 1.65;
+        max-width: 38ch;
+      }
+      .hero-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-top: 2.4rem;
+      }
+      .stars {
+        color: var(--gold);
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+      }
+      .rating-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: var(--gold);
+      }
+      .rating-label {
+        font-size: 0.78rem;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.8rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: var(--white);
+        padding: 0.9rem 2.2rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: background 0.25s, transform 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--red-dim);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        padding: 0.9rem 2.2rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        font-size: 0.88rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        cursor: pointer;
+        transition: border-color 0.25s, transform 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        border-color: var(--white);
+        transform: translateY(-2px);
+      }
+
+      .hero-right {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .hero-visual {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .hero-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(232, 41, 11, 0.04) 0px,
+          rgba(232, 41, 11, 0.04) 1px,
+          transparent 1px,
+          transparent 40px
+        );
+      }
+      .hero-icon-wrap {
+        width: 220px;
+        height: 220px;
+        border: 1px solid rgba(232, 41, 11, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        animation: pulse-ring 3s ease-in-out infinite;
+      }
+      .hero-icon-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        border: 1px solid rgba(232, 41, 11, 0.12);
+        border-radius: 50%;
+        animation: pulse-ring 3s ease-in-out infinite 0.5s;
+      }
+      @keyframes pulse-ring {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.04);
+          opacity: 0.7;
+        }
+      }
+      .hero-icon {
+        font-size: 6rem;
+        line-height: 1;
+        filter: drop-shadow(0 0 30px rgba(232, 41, 11, 0.5));
+      }
+      .hero-stat-cards {
+        position: absolute;
+        bottom: 2rem;
+        left: 1rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.8rem;
+      }
+      .stat-card {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1rem 1.2rem;
+        backdrop-filter: blur(8px);
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: var(--red);
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* ── SECTION COMMON ── */
+      section {
+        padding: 7rem 8%;
+      }
+      .section-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .section-tag::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--red);
+      }
+      h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        letter-spacing: 0.06em;
+        line-height: 1;
+        margin-bottom: 1.2rem;
+      }
+      h2 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .section-desc {
+        color: var(--text);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 50ch;
+      }
+
+      /* ── DIFERENCIAIS ── */
+      #diferenciais {
+        background: var(--gray);
+      }
+      .diff-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5px;
+        margin-top: 4rem;
+      }
+      .diff-card {
+        background: var(--black);
+        padding: 2.4rem 2rem;
+        border-top: 3px solid transparent;
+        transition: border-color 0.3s, transform 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .diff-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 20% 20%,
+          rgba(232, 41, 11, 0.06),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .diff-card:hover {
+        border-color: var(--red);
+        transform: translateY(-4px);
+      }
+      .diff-card:hover::after {
+        opacity: 1;
+      }
+      .diff-icon {
+        font-size: 2.4rem;
+        margin-bottom: 1.2rem;
+        display: block;
+      }
+      .diff-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.6rem;
+      }
+      .diff-text {
+        font-size: 0.88rem;
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      /* ── MODALIDADES ── */
+      #modalidades {
+        background: var(--black);
+      }
+      .mod-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5px;
+        margin-top: 4rem;
+      }
+      .mod-card {
+        background: var(--gray);
+        padding: 2.8rem 2.2rem;
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+        transition: background 0.3s;
+      }
+      .mod-card:hover {
+        background: var(--mid);
+      }
+      .mod-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 4rem;
+        color: rgba(232, 41, 11, 0.15);
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        line-height: 1;
+      }
+      .mod-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .mod-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.5rem;
+      }
+      .mod-desc {
+        font-size: 0.84rem;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      /* ── PLANOS ── */
+      #planos {
+        background: var(--gray);
+      }
+      .planos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5px;
+        margin-top: 4rem;
+        align-items: start;
+      }
+      .plano-card {
+        background: var(--black);
+        padding: 2.8rem 2.4rem;
+        position: relative;
+        transition: transform 0.3s;
+        border-top: 3px solid var(--mid);
+      }
+      .plano-card:hover {
+        transform: translateY(-6px);
+      }
+      .plano-card.destaque {
+        border-top-color: var(--red);
+        background: #111;
+      }
+      .plano-badge {
+        display: inline-block;
+        background: var(--red);
+        color: var(--white);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.8rem;
+        margin-bottom: 1.2rem;
+        font-weight: 600;
+      }
+      .plano-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+      }
+      .plano-price {
+        margin: 1.2rem 0;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.3rem;
+      }
+      .price-curr {
+        font-size: 0.9rem;
+        color: var(--text);
+        margin-bottom: 0.35rem;
+      }
+      .price-val {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 3.6rem;
+        line-height: 1;
+        color: var(--white);
+      }
+      .price-per {
+        font-size: 0.8rem;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+      .plano-features {
+        list-style: none;
+        margin: 1.6rem 0 2rem;
+      }
+      .plano-features li {
+        font-size: 0.86rem;
+        color: var(--text);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .plano-features li::before {
+        content: "✓";
+        color: var(--red);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .plano-cta {
+        width: 100%;
+        padding: 0.9rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.25s;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+      }
+      .plano-card.destaque .plano-cta {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+      }
+      .plano-card:not(.destaque) .plano-cta {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .plano-cta:hover {
+        filter: brightness(1.15);
+        transform: translateY(-1px);
+      }
+
+      /* ── DEPOIMENTOS ── */
+      #depoimentos {
+        background: var(--black);
+      }
+      .dep-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5px;
+        margin-top: 4rem;
+      }
+      .dep-card {
+        background: var(--gray);
+        padding: 2.4rem 2rem;
+        position: relative;
+      }
+      .dep-quote {
+        font-size: 3rem;
+        font-family: "Bebas Neue", sans-serif;
+        color: var(--red);
+        line-height: 1;
+        margin-bottom: 0.6rem;
+        opacity: 0.4;
+      }
+      .dep-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--white);
+        font-style: italic;
+        margin-bottom: 1.4rem;
+      }
+      .dep-stars {
+        color: var(--gold);
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+      .dep-author {
+        font-size: 0.78rem;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* ── LOCALIZAÇÃO / CONTATO ── */
+      #contato {
+        background: var(--gray);
+      }
+      .contato-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: start;
+      }
+      .contato-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .info-item {
+        display: flex;
+        gap: 1.2rem;
+        align-items: flex-start;
+      }
+      .info-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border: 1px solid rgba(232, 41, 11, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+      .info-label {
+        font-size: 0.72rem;
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.25rem;
+      }
+      .info-value {
+        font-size: 0.95rem;
+        color: var(--white);
+        line-height: 1.5;
+      }
+      .horarios-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .horario-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .horario-dia {
+        font-size: 0.82rem;
+        color: var(--text);
+      }
+      .horario-hora {
+        font-size: 0.82rem;
+        color: var(--white);
+        font-weight: 600;
+      }
+      .contato-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .form-label {
+        font-size: 0.72rem;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        background: var(--black);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--white);
+        padding: 0.85rem 1rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.92rem;
+        transition: border-color 0.25s;
+        outline: none;
+      }
+      .form-input:focus,
+      .form-textarea:focus {
+        border-color: var(--red);
+      }
+      .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .form-submit {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        padding: 1rem 2rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.25s, transform 0.2s;
+        align-self: flex-start;
+        width: 100%;
+      }
+      .form-submit:hover {
+        background: var(--red-dim);
+        transform: translateY(-2px);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--black);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 2.5rem 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.1em;
+        color: var(--white);
+      }
+      .footer-logo span {
+        color: var(--red);
+      }
+      .footer-copy {
+        font-size: 0.78rem;
+        color: var(--text);
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.6rem;
+      }
+      .footer-links a {
+        font-size: 0.78rem;
+        color: var(--text);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      /* ── MAP PLACEHOLDER ── */
+      .map-wrap {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: var(--black);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.8rem;
+        color: var(--text);
+        font-size: 0.88rem;
+        overflow: hidden;
+        position: relative;
+      }
+      .map-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        filter: grayscale(80%) invert(90%) contrast(85%);
+      }
+
+      /* ── ANIMATIONS ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        #hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-right {
+          display: none;
+        }
+        .hero-left {
+          padding: 6rem 6% 4rem;
+        }
+        .contato-inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .mod-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+      @media (max-width: 600px) {
+        section {
+          padding: 5rem 5%;
+        }
+        .mod-grid {
+          grid-template-columns: 1fr;
+        }
+        footer {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      /* Mobile nav overlay */
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        z-index: 99;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+      }
+      .mobile-nav.open {
+        display: flex;
+      }
+      .mobile-nav a {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.4rem;
+        letter-spacing: 0.1em;
+        color: var(--white);
+        text-decoration: none;
+      }
+      .mobile-nav a:hover {
+        color: var(--red);
+      }
+      .close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.8rem;
+        font-size: 1.5rem;
+        color: var(--white);
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="logo">Academia <span>Evolução</span></div>
+      <ul class="nav-links">
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#depoimentos">Avaliações</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5549999359381" target="_blank" class="nav-cta"
+        >Matricule-se</a
+      >
+      <div
+        class="hamburger"
+        onclick="document.getElementById('mobileNav').classList.add('open')"
+      >
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobileNav">
+      <button
+        class="close-btn"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+      >
+        ✕
+      </button>
+      <a
+        href="#diferenciais"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+        >Diferenciais</a
+      >
+      <a
+        href="#modalidades"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+        >Modalidades</a
+      >
+      <a
+        href="#planos"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+        >Planos</a
+      >
+      <a
+        href="#depoimentos"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+        >Avaliações</a
+      >
+      <a
+        href="#contato"
+        onclick="document.getElementById('mobileNav').classList.remove('open')"
+        >Contato</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-left">
+        <p class="hero-tag">Monte Carlo · SC</p>
+        <h1>Evolua.<br /><em>Transforme</em><br />Supere.</h1>
+        <p class="hero-sub">
+          Centro de saúde completo com equipe altamente qualificada, estrutura
+          moderna e metodologia focada no seu resultado real.
+        </p>
+        <div class="hero-rating">
+          <div class="stars">★★★★★</div>
+          <div class="rating-num">4,9</div>
+          <div class="rating-label">Nota no<br />Google Maps</div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#planos" class="btn-primary">Ver Planos</a>
+          <a href="#contato" class="btn-outline">Fale Conosco</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-visual">
+          <div class="hero-icon-wrap">
+            <span class="hero-icon"
+              ><img
+                style="border-radius: 50%"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLJNwodmgJlojkctgAkdYE7dstoU89nSEHkA&s"
+                alt=""
+            /></span>
+          </div>
+          <div class="hero-stat-cards">
+            <div class="stat-card">
+              <div class="stat-num">100+</div>
+              <div class="stat-label">Avaliações</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">4,9</div>
+              <div class="stat-label">Nota Média</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Resultado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="diferenciais">
+      <p class="section-tag">Por que a Evolução</p>
+      <h2>Nossos <em>Diferenciais</em></h2>
+      <p class="section-desc">
+        Uma academia que vai além do espaço físico — oferecemos uma experiência
+        completa de saúde e bem-estar.
+      </p>
+      <div class="diff-grid">
+        <div class="diff-card reveal">
+          <span class="diff-icon">🏆</span>
+          <div class="diff-title">Equipe Qualificada</div>
+          <p class="diff-text">
+            Profissionais certificados e apaixonados por saúde, prontos para
+            guiar cada etapa da sua evolução.
+          </p>
+        </div>
+        <div class="diff-card reveal">
+          <span class="diff-icon">🏗️</span>
+          <div class="diff-title">Estrutura Moderna</div>
+          <p class="diff-text">
+            Equipamentos de alta qualidade em ambiente confortável, seguro e
+            climatizado.
+          </p>
+        </div>
+        <div class="diff-card reveal">
+          <span class="diff-icon">📊</span>
+          <div class="diff-title">Avaliação Física</div>
+          <p class="diff-text">
+            Acompanhamento individualizado com avaliações periódicas para medir
+            seu progresso real.
+          </p>
+        </div>
+        <div class="diff-card reveal">
+          <span class="diff-icon">⏰</span>
+          <div class="diff-title">Horários Flexíveis</div>
+          <p class="diff-text">
+            Abrimos cedo e fechamos tarde para que você treine no melhor horário
+            para sua rotina.
+          </p>
+        </div>
+        <div class="diff-card reveal">
+          <span class="diff-icon">🌟</span>
+          <div class="diff-title">4,9 no Google</div>
+          <p class="diff-text">
+            Mais de 50 avaliações confirmam o compromisso da nossa equipe com a
+            excelência no atendimento.
+          </p>
+        </div>
+        <div class="diff-card reveal">
+          <span class="diff-icon">❤️</span>
+          <div class="diff-title">Comunidade Forte</div>
+          <p class="diff-text">
+            Um ambiente acolhedor onde você encontra motivação, apoio e amizades
+            que duram além da academia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALIDADES -->
+    <section id="modalidades">
+      <p class="section-tag">O que oferecemos</p>
+      <h2><em>Modalidades</em></h2>
+      <p class="section-desc">
+        Variedade para todos os objetivos — de quem começa a quem quer ir além
+        dos próprios limites.
+      </p>
+      <div class="mod-grid">
+        <div class="mod-card reveal">
+          <span class="mod-num">01</span>
+          <span class="mod-icon">💪</span>
+          <div class="mod-name">Musculação</div>
+          <p class="mod-desc">
+            Treino de força com periodização e acompanhamento para hipertrofia,
+            emagrecimento ou condicionamento.
+          </p>
+        </div>
+        <div class="mod-card reveal">
+          <span class="mod-num">02</span>
+          <span class="mod-icon">🔥</span>
+          <div class="mod-name">Funcional</div>
+          <p class="mod-desc">
+            Treinos dinâmicos que melhoram força, mobilidade e capacidade
+            cardiovascular de forma global.
+          </p>
+        </div>
+        <div class="mod-card reveal">
+          <span class="mod-num">03</span>
+          <span class="mod-icon">📅</span>
+          <div class="mod-name">Programas de 12 Semanas</div>
+          <p class="mod-desc">
+            Programa estruturado com foco total em emagrecimento. Vagas
+            limitadas — metodologia progressiva com acompanhamento semanal para
+            resultados reais em 3 meses.
+          </p>
+        </div>
+        <div class="mod-card reveal">
+          <span class="mod-num">04</span>
+          <span class="mod-icon">💃</span>
+          <div class="mod-name">Treinamento Feminino</div>
+          <p class="mod-desc">
+            Aulas exclusivas com dança e música para tornar o treino mais leve e
+            divertido. Ambiente pensado para a mulher, com energia, movimento e
+            muito resultado.
+          </p>
+        </div>
+        <div class="mod-card reveal">
+          <span class="mod-num">05</span>
+          <span class="mod-icon">🥊</span>
+          <div class="mod-name">Muay Thai</div>
+          <p class="mod-desc">
+            A arte marcial mais completa do mundo — socos, chutes, joelhadas e
+            cotoveladas para condicionamento físico, autoconfiança e
+            autodisciplina em ambiente seguro.
+          </p>
+        </div>
+        <div class="mod-card reveal">
+          <span class="mod-num">06</span>
+          <span class="mod-icon">⚡</span>
+          <div class="mod-name">Aulas de HYROX</div>
+          <p class="mod-desc">
+            Treino de alta performance inspirado no esporte HYROX: combinação de
+            corrida e exercícios funcionais para quem quer elevar o
+            condicionamento a outro nível.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos">
+      <p class="section-tag">Invista em você</p>
+      <h2>Nossos <em>Planos</em></h2>
+      <p class="section-desc">
+        Escolha o plano ideal para o seu objetivo e orçamento. Cancele quando
+        quiser.
+      </p>
+      <div class="planos-grid">
+        <div class="plano-card reveal">
+          <div class="plano-name">Mensal</div>
+          <div class="plano-price">
+            <span class="price-curr">R$</span>
+            <span class="price-val">120</span>
+            <span class="price-per">/mês</span>
+          </div>
+          <ul class="plano-features">
+            <li>Musculação ilimitada</li>
+            <li>Acesso completo à estrutura</li>
+            <li>Orientação de treino</li>
+          </ul>
+          <a
+            href="https://wa.me/5549999359381?text=Olá! Quero saber mais sobre o Plano Mensal."
+            target="_blank"
+            class="plano-cta"
+            >Contratar</a
+          >
+        </div>
+        <div class="plano-card destaque reveal">
+          <span class="plano-badge">Mais Popular</span>
+          <div class="plano-name">Anual</div>
+          <div class="plano-price">
+            <span class="price-curr">R$</span>
+            <span class="price-val">95</span>
+            <span class="price-per">/mês</span>
+          </div>
+          <ul class="plano-features">
+            <li>Tudo do Plano Mensal</li>
+            <li>Acesso a todas as modalidades</li>
+            <li>Prioridade nas aulas em grupo</li>
+          </ul>
+          <a
+            href="https://wa.me/5549999359381?text=Olá! Quero saber mais sobre o Plano Trimestral."
+            target="_blank"
+            class="plano-cta"
+            >Contratar</a
+          >
+        </div>
+        <div class="plano-card reveal">
+          <div class="plano-name">Semestral</div>
+          <div class="plano-price">
+            <span class="price-curr">R$</span>
+            <span class="price-val">110</span>
+            <span class="price-per">/mês</span>
+          </div>
+          <ul class="plano-features">
+            <li>Tudo do Plano Anual</li>
+            <li>Personal trainer incluso (2x/mês)</li>
+            <li>Acesso a todas as modalidades</li>
+          </ul>
+          <a
+            href="https://wa.me/5549999359381?text=Olá! Quero saber mais sobre o Plano Anual."
+            target="_blank"
+            class="plano-cta"
+            >Contratar</a
+          >
+        </div>
+      </div>
+      <p
+        style="
+          color: var(--text);
+          font-size: 0.8rem;
+          margin-top: 1.5rem;
+          text-align: center;
+        "
+      >
+        * Consulte condições, formas de pagamento e promoções disponíveis.
+        Preços sujeitos a alteração.
+      </p>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+      <p class="section-tag">O que dizem</p>
+      <h2><em>Avaliações</em> Reais</h2>
+      <p class="section-desc">
+        Mais de 50 pessoas já avaliaram a Academia Evolução com nota 4,9 no
+        Google.
+      </p>
+      <div class="dep-grid">
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            Muito bom, ambiente ótimo e excelentes profissionais. Recomendo!
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Ruibamar Matos · Guia Local</div>
+        </div>
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            Lugar maravilhoso, equipe altamente treinada para dar o melhor a
+            todos que frequentam a academia.
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Rozimari Do Prado</div>
+        </div>
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            Sensacional, recomendo! Uma das melhores academias da região, sem
+            dúvida.
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Morgano Treinotti · Guia Local</div>
+        </div>
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            Ótimo atendimento e equipe qualificada. Transformei minha vida com a
+            Academia Evolução.
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Aluno Satisfeito</div>
+        </div>
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            A melhor academia da cidade! Ambiente acolhedor e profissionais que
+            realmente se importam com o seu resultado.
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Aluno Satisfeito</div>
+        </div>
+        <div class="dep-card reveal">
+          <div class="dep-quote">"</div>
+          <p class="dep-text">
+            Recomendo para todas as idades. Profissionais dedicados e
+            infraestrutura completa para qualquer objetivo.
+          </p>
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-author">Aluno Satisfeito</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <p class="section-tag">Onde estamos</p>
+      <h2>Contato & <em>Localização</em></h2>
+      <div class="contato-inner">
+        <div class="contato-info">
+          <div class="info-item reveal">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Endereço</div>
+              <div class="info-value">
+                R. Joaquim Lourenço de Córdova, 432<br />Monte Carlo – SC,
+                89618-000
+              </div>
+            </div>
+          </div>
+          <div class="info-item reveal">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Telefone / WhatsApp</div>
+              <div class="info-value">
+                <a
+                  href="https://wa.me/5549999359381"
+                  target="_blank"
+                  style="color: var(--white); text-decoration: none"
+                >
+                  (49) 99935-9381
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="info-item reveal">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Horários de Funcionamento</div>
+              <div class="horarios-grid">
+                <div class="horario-row">
+                  <span class="horario-dia">Seg – Sex</span
+                  ><span class="horario-hora">06:00–22:00</span>
+                </div>
+                <div class="horario-row">
+                  <span class="horario-dia">Sábado</span
+                  ><span class="horario-hora">14:00–16:00</span>
+                </div>
+
+                <div class="horario-row">
+                  <span class="horario-dia">Feriados</span
+                  ><span class="horario-hora">Consulte-nos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7096.390159904658!2d-50.98004978436712!3d-27.21302437880073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e114f2c2cacb57%3A0x24f9df5d5898af46!2sAcademia%20Evolu%C3%A7%C3%A3o%20-%20Centro%20de%20Sa%C3%BAde!5e0!3m2!1spt-BR!2sbr!4v1780621586681!5m2!1spt-BR!2sbr"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização Academia Evolução"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="contato-form reveal">
+          <h3
+            style="
+              font-family: 'Bebas Neue', sans-serif;
+              font-size: 1.8rem;
+              letter-spacing: 0.08em;
+              margin-bottom: 1.6rem;
+            "
+          >
+            Fale com a
+            <em style="color: var(--red); font-style: normal">Gente</em>
+          </h3>
+          <label class="form-label" for="nome">Nome</label>
+          <input
+            class="form-input"
+            type="text"
+            id="nome"
+            placeholder="Seu nome completo"
+          />
+          <label class="form-label" for="telefone">Telefone / WhatsApp</label>
+          <input
+            class="form-input"
+            type="tel"
+            id="telefone"
+            placeholder="(49) 99999-9999"
+          />
+          <label class="form-label" for="objetivo">Seu objetivo</label>
+          <select class="form-input" id="objetivo" style="cursor: pointer">
+            <option value="" disabled selected>Selecione seu objetivo</option>
+            <option>Emagrecer</option>
+            <option>Ganhar Massa Muscular</option>
+            <option>Condicionamento Físico</option>
+            <option>Saúde e Qualidade de Vida</option>
+            <option>Reabilitação</option>
+            <option>Outro</option>
+          </select>
+          <label class="form-label" for="mensagem">Mensagem (opcional)</label>
+          <textarea
+            class="form-textarea"
+            id="mensagem"
+            placeholder="Diga mais sobre o que você precisa..."
+          ></textarea>
+          <button class="form-submit" onclick="sendWhatsApp()">
+            Enviar pelo WhatsApp 📲
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">Academia <span>Evolução</span></div>
+      <div class="footer-copy">
+        © 2025 Academia Evolução · Centro de Saúde · Monte Carlo, SC
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Início</a>
+        <a href="#planos">Planos</a>
+        <a href="https://wa.me/5549999359381" target="_blank">WhatsApp</a>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((r) => observer.observe(r));
+
+      // WhatsApp form submit
+      function sendWhatsApp() {
+        const nome = document.getElementById("nome").value || "Não informado";
+        const tel =
+          document.getElementById("telefone").value || "Não informado";
+        const obj =
+          document.getElementById("objetivo").value || "Não informado";
+        const msg = document.getElementById("mensagem").value || "";
+        const text = `Olá! Vim pelo site da Academia Evolução 🏋️\n\n*Nome:* ${nome}\n*Telefone:* ${tel}\n*Objetivo:* ${obj}${
+          msg ? "\n*Mensagem:* " + msg : ""
+        }`;
+        window.open(
+          "https://wa.me/5549999359381?text=" + encodeURIComponent(text),
+          "_blank"
+        );
+      }
+    </script>
+  </body>
+</html>
